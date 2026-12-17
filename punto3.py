@@ -10,7 +10,6 @@ import pandas as pd
 from punto2 import df, posizione, tfidf, vocabolario
 
 
-
 # --- PUNTO 3F: Definizione di una funzione che ricavi le 10 parole con il TF-IDF più alto ---
 
 def prime_parole_canto(tfidf, vocabolario, indice_riga, n_parole=10):
@@ -101,7 +100,6 @@ for numero_canto in [2, 12, 13, 16]:
         j = posizione[parola]
         # Stampa la parola e in quanti canti compare almeno una volta (df)
         print(f"  {parola} (df = {int(df[j])})")
-
 
 """ 
 RISPOSTA AL PUNTO 3G:

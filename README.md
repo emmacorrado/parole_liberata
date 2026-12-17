@@ -1,21 +1,24 @@
 # Le parole di ogni canto: parole chiave nella *Gerusalemme liberata*
 
-Progetto del corso **Laboratorio: introduzione alla programmazione in Python** (a.a. 2026–2027).  
-In questa consegna sono stati svolti i **punti 1, 2 e 3** della traccia (`punto1.py`, `punto2.py`, `punto3.py`).
+Progetto del corso **Laboratorio: Introduzione alla programmazione in Python** (a.a. 2026–2027).  
+In questa consegna sono stati svolti i **punti 1, 2 e 3** della traccia parole_liberata (`punto1.py`, `punto2.py`, `punto3.py`).
 
 ---
 
 ## 1. La domanda
 
-Nelle edizioni antiche ogni canto della *Gerusalemme liberata* è preceduto da un *argomento*, un'ottava che ne riassume il contenuto. L'obiettivo di questa parte del progetto è verificare se sia possibile ottenere automaticamente qualcosa di simile, estraendo le parole che caratterizzano maggiormente ciascuno dei venti canti attraverso il calcolo manuale del **TF-IDF** con NumPy e confrontando poi i risultati con la trama reale del poema.
+Nelle edizioni antiche ogni canto della *Gerusalemme liberata* è preceduto da un argomento, un'ottava che ne riassume il contenuto. Si può ottenere qualcosa di simile in modo automatico, chiedendo al testo quali parole caratterizzano ciascun canto?<br>
+Questo progetto (punti 1, 2 e 3) costruisce a mano, con NumPy, il TF-IDF dei venti canti e ne ricava le parole chiave; alla fine, le parole chiave vengono confrontate con il contenuto dei canti.
 
 ---
 
 ## 2. Dati e struttura del progetto
 
-* **Opera ed edizione:** *Gerusalemme liberata* di Torquato Tasso, edizione **Laterza 1930**, tratta da `it.wikisource.org`.
-* **File utilizzati:** 20 file di testo semplice (`liberata-01.txt`, …, `liberata-20.txt`) collocati localmente in `poemi/liberata/`. Ogni verso occupa una riga e le ottave sono separate da una riga vuota. I file dei testi **non** sono inclusi nel repository (esclusi tramite `.gitignore`).
-* **Librerie utilizzate:** solo libreria standard di Python (`re`, `collections.Counter`), **NumPy** e **Pandas**.
+* **Opera ed edizione:** *Gerusalemme liberata* di Torquato Tasso, edizione tratta da `it.wikisource.org`.
+* **File utilizzati:** 20 file di testo semplice (`liberata-01.txt`, …, `liberata-20.txt`) collocati localmente in `poemi/liberata/`. 
+Ogni verso occupa una riga e le ottave sono separate da una riga vuota. 
+I file dei testi non sono inclusi nel repository (esclusi tramite `.gitignore`).
+* **Librerie utilizzate:** libreria standard di Python (`re`, `collections.Counter`), **NumPy** e **Pandas**.
 * **Struttura del codice:**
   * `punto1.py` — lettura dei canti, costruzione del DataFrame riassuntivo del corpus, individuazione e normalizzazione dell'incongruenza negli accenti.
   * `punto2.py` — costruzione manuale del vocabolario, della matrice documenti-termini e delle matrici/vettori TF, DF, IDF e TF-IDF con NumPy; verifica manuale su 3 ottave.
@@ -27,12 +30,12 @@ Nelle edizioni antiche ogni canto della *Gerusalemme liberata* è preceduto da u
 
 1. **Estrazione delle parole (tokenizzazione):** è stata usata l'espressione regolare vista a lezione, `re.findall(r"\w+", testo.lower())`. Questo scelta semplifica l'analisi uniformando maiuscole e minuscole ed eliminando spazi e punteggiatura, ma spezza le parole apostrofate (es. `l'arme` → `l`, `arme`) e mantiene separate le diverse forme flesse.
 2. **Divisione in ottave:** sfruttando il formato dei file, ogni canto è stato suddiviso con `testo.strip().split("\n\n")`, che separa esattamente in corrispondenza delle righe vuote tra una strofa e l'altra.
-3. **Normalizzazione degli accenti (prima della tokenizzazione):** confrontando le 50 parole più frequenti del Canto I e del Canto V è emersa una doppia grafia per la stessa parola (`più` con accento grave e `piú` con accento acuto). Il problema deriva dal modo in cui nascono le trascrizioni su Wikisource: scansioni OCR di edizioni storiche a stampa in cui segni piccoli come gli accenti possono essere riconosciuti o trascritti in modo incoerente tra un canto e l'altro.
+3. **Normalizzazione degli accenti (prima della tokenizzazione):** confrontando le 50 parole più frequenti del Canto I e del Canto V è emersa una doppia grafia per la stessa parola (`più` con accento grave e `piú` con accento acuto). Il problema deriva dal modo in cui nascono le trascrizioni su Wikisource: scansioni di edizioni storiche a stampa in cui segni piccoli come gli accenti possono essere riconosciuti o trascritti in modo incoerente tra un canto e l'altro.
    * Per evitarlo è stata applicata `testo.translate(ACCENTI)` con:
      ```python
      ACCENTI = str.maketrans("áíúïüëäöñêîôû", "àìùiueaoaeiou")
      ```
-   * *(Nota: nella tabella presente in `punto1.py` compare il carattere `ñ` mappato su `a`; per i file della* Liberata *l'effetto rilevante riguarda la normalizzazione degli accenti acuti e dei diacritici, e in particolare la fusione di `piú` in `più`.)*
+
    * **Perché è necessaria:** senza questa correzione, `più` e `piú` sarebbero due colonne distinte nel vocabolario. Una parola comunissima presente in tutti i 20 canti — che dovrebbe avere $df = 20$ e quindi $idf = \log_{10}(20/20) = 0$ — verrebbe divisa in due varianti con $df < 20$, ricevendo un peso $idf > 0$ artificiale e rischiando di falsare proprio le parole più frequenti.
 4. **Formula TF-IDF implementata a mano (NumPy):**
    * `tf = conteggi / conteggi.sum(axis=1, keepdims=True)` (frequenza relativa, per rendere confrontabili canti di lunghezza molto diversa, dai 3.940 token del Canto XV agli 8.619 del Canto XX).
@@ -101,10 +104,6 @@ Il DataFrame finale (`20 × 11`) raccoglie le 10 parole con TF-IDF più alto per
 * **Canto XII** (storia e morte di Clorinda): `latte` (2), `fèsti` (1), `lasso` (5), `battesmo` (2), `fosti` (2), `arsete` (1), `celai` (1), `corri` (1), `dalli` (1), `esclusa` (1).
 * **Canto XIII** (incantesimo della selva di Saron e siccità): `selva` (6), `bosco` (6), `arsura` (2), `chimera` (1), `fischia` (1), `fresca` (1), `temuto` (3), `caldo` (5), `siasi` (5), `prodigi` (4).
 * **Canto XVI** (giardino di Armida e abbandono da parte di Rinaldo): `beltà` (5), `baci` (3), `specchio` (2), `sprezzata` (2), `alpina` (1), `antonio` (1), `apriche` (1), `cogliam` (1), `fico` (1), `gelato` (1).
-
-### 4.4 Figure
-
-Nei punti 1–3 non sono ancora previsti grafici (i risultati sono presentati in forma tabellare da `punto1.py`, `punto2.py` e `punto3.py`).
 
 ---
 

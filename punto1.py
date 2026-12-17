@@ -112,6 +112,7 @@ Gli accenti sono segni piccoli e possono essere riconosciuti o trascritti in mod
 """
 
 
+
 # --- PUNTO 1C: Verifica dopo la normalizzazione con translate(ACCENTI) ---
 print("\n\nPUNTO 1C) Conteggio 'più' vs 'piú' dopo la normalizzazione")
 

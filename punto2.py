@@ -138,6 +138,7 @@ for i in range(3):
     # Stampa numero ottava (partendo da 1), n° totale parole e la lista di parole
     print(f"\nOttava {i + 1} ({len(doc)} parole): {doc}")
 
+
 # TRE PAROLE DI ESEMPIO (una parola presente in tutte e tre le ottave (df=3), una in due (df=2), una in una sola (df=1)
 parola_df3 = ""
 parola_df2 = ""
