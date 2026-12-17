@@ -10,7 +10,7 @@ import numpy as np
 from punto1 import estrai_parole, leggi_canto
 
 
-# PUNTO 2D: Creazione funzioni per vocabolario, matrice, TF-IDF
+# --- PUNTO 2D: Creazione funzioni per vocabolario, matrice, TF-IDF ---
 
 def costruisci_vocabolario(documenti):
     """Restituisce la lista ordinata delle parole uniche in ordine alfabetico e il dizionario parola -> indice."""
@@ -79,7 +79,7 @@ def calcola_tfidf(documenti):
 
 
 
-# PUNTO 2D: Calcolo del TF-IDF sui 20 canti della Gerusalemme liberata
+# --- PUNTO 2D: Calcolo del TF-IDF sui 20 canti della Gerusalemme liberata ---
 
 # Lista vuota che conterrà una lista di parole per ciascuno dei 20 canti
 documenti_canti = []
@@ -101,7 +101,7 @@ for canto in range(1, 21):
 vocabolario, posizione, conteggi, tf, df, idf, tfidf = calcola_tfidf(documenti_canti)
 
 # Stampa le dimensioni (righe, colonne) di ciascun array NumPy
-print("\nPUNTO 2D) Forme (shape) degli array sui 20 canti:")
+print("\n\nPUNTO 2D) Forme (shape) degli array sui 20 canti:")
 # shape restituisce le dimensioni dell'array: (righe, colonne) se è una tabella (2D), oppure (lunghezza,) se è una fila di numeri (1D)
 print(f"conteggi : {conteggi.shape}")
 print(f"tf       : {tf.shape}")
@@ -111,7 +111,7 @@ print(f"tfidf    : {tfidf.shape}")
 
 
 
-# PUNTO 2E: Verifica su tre ottave del Canto I (trattate come tre documenti)
+# --- PUNTO 2E: Verifica su tre ottave del Canto I (trattate come tre documenti) ---
 
 # TRE OTTAVE A SCELTA (canto I, prime 3 ottave)
 # Legge il testo del Canto I in minuscolo e con gli accenti normalizzati
@@ -131,7 +131,7 @@ voc_ott, pos_ott, cont_ott, tf_ott, df_ott, idf_ott, tfidf_ott = calcola_tfidf(d
 
 print("\n\nPUNTO 2E) Verifica del codice sulle prime 3 ottave del Canto I:")
 # Stampa numero, numero di parole e lista di parole di ciascuna ottava
-print("\nOttava, numero di parole e lista di parole delle prime 3 ottave")
+print("\nElenco delle prime 3 ottave: numero ottava, numero di parole e lista di parole:")
 for i in range(3):
     # Prende la lista di parole dell'ottava corrente (indice 0, 1 o 2)
     doc = documenti_ottave[i]
@@ -158,7 +158,7 @@ for p in voc_ott:
         parola_df1 = p
 
 
-print("\nVerifica dei valori TF-IDF delle 3 parole di esempio")
+print("\n\nVerifica dei valori TF-IDF delle 3 parole di esempio:")
 
 # Ciclo esterno: scorre una alla volta le tre parole scelte per il controllo manuale
 for parola in [parola_df3, parola_df2, parola_df1]:

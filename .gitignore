@@ -1,1 +1,3 @@
 poemi/
+.venv
+__pycache__/
