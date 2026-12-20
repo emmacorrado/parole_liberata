@@ -5,6 +5,26 @@ In questa consegna sono stati svolti i **punti 1, 2 e 3** della traccia parole_l
 
 ---
 
+## Come usare
+
+```bash
+git clone https://github.com/emmacorrado/parole_liberata.git
+cd parole_liberata
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 scarica_liberata.py   # potrebbe richiedere più tempo degli altri comandi
+python3 punto1.py
+python3 punto2.py
+python3 punto3.py
+```
+
+`scarica_liberata.py` scarica i 20 canti da `it.wikisource.org` e li salva in `poemi/liberata/`.
+
+> **Nota:** i risultati riportati di seguito possono variare leggermente. Ogni volta che si esegue `scarica_liberata.py`, i canti vengono scaricati di nuovo da Wikisource, e i testi potrebbero aver subito aggiornamenti (ad esempio correzioni della trascrizione) rispetto a quelli usati per questa analisi.
+
+---
+
 ## 1. La domanda
 
 Nelle edizioni antiche ogni canto della *Gerusalemme liberata* è preceduto da un argomento, un'ottava che ne riassume il contenuto. Si può ottenere qualcosa di simile in modo automatico, chiedendo al testo quali parole caratterizzano ciascun canto?<br>
